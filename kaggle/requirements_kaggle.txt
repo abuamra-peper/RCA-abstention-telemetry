@@ -1,0 +1,12 @@
+# Kaggle environment for U4 (pinned to the PC's analysis environment where it matters for byte-identical views).
+RCAEval[core] @ git+https://github.com/phamquiluan/RCAEval.git@3c3e25f3f50a511beb777117b63ead4acb8fdf5a
+pandas==3.1.1
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.9.1
+pyyaml==6.0.4
+networkx==3.7
+requests
+tqdm
+mcp==2.3.0
+litellm==1.112.1

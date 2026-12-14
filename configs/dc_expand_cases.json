@@ -1,0 +1,66 @@
+{
+  "seed": 2027,
+  "note": "D-dc-expand (PROPOSED, not run): 8 cases per dataset drawn from configs/rep2_cases.json, so abst-v1 has two repetitions (rep1, rep2) for full and bs_k1_rc on every case",
+  "cases": {
+    "re2-ob": [
+      "re2-ob-0001",
+      "re2-ob-0007",
+      "re2-ob-0013",
+      "re2-ob-0022",
+      "re2-ob-0026",
+      "re2-ob-0036",
+      "re2-ob-0044",
+      "re2-ob-0047"
+    ],
+    "re2-ss": [
+      "re2-ss-0001",
+      "re2-ss-0006",
+      "re2-ss-0014",
+      "re2-ss-0046",
+      "re2-ss-0049",
+      "re2-ss-0051",
+      "re2-ss-0052",
+      "re2-ss-0067"
+    ],
+    "re2-tt": [
+      "re2-tt-0011",
+      "re2-tt-0012",
+      "re2-tt-0025",
+      "re2-tt-0039",
+      "re2-tt-0044",
+      "re2-tt-0051",
+      "re2-tt-0063",
+      "re2-tt-0084"
+    ],
+    "re3-ob": [
+      "re3-ob-0002",
+      "re3-ob-0008",
+      "re3-ob-0012",
+      "re3-ob-0015",
+      "re3-ob-0016",
+      "re3-ob-0018",
+      "re3-ob-0023",
+      "re3-ob-0028"
+    ],
+    "re3-ss": [
+      "re3-ss-0001",
+      "re3-ss-0003",
+      "re3-ss-0004",
+      "re3-ss-0012",
+      "re3-ss-0016",
+      "re3-ss-0018",
+      "re3-ss-0019",
+      "re3-ss-0029"
+    ],
+    "re3-tt": [
+      "re3-tt-0005",
+      "re3-tt-0006",
+      "re3-tt-0010",
+      "re3-tt-0011",
+      "re3-tt-0015",
+      "re3-tt-0024",
+      "re3-tt-0027",
+      "re3-tt-0029"
+    ]
+  }
+}

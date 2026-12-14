@@ -1,0 +1,40 @@
+# Telemetry Incompleteness Protocol (TIP) — condition registry, v1 (frozen 2026-11-27).
+# Changing this file after the first full run is a methodology change and must be
+# recorded in docs/DECISIONS.md.
+#
+# llm: true marks the subset planned for LLM-agent runs (budget-limited; may be
+# reduced after the pilot, never extended after seeing test results).
+
+seed: 2026
+standard_half_window_s: 600   # RCAEval standard window: 10 min each side of inject_time
+
+conditions:
+  # --- controls --------------------------------------------------------------
+  - {name: full,          kind: full,                                   llm: true}
+  - {name: no_telemetry,  kind: blackout, drop: [metrics, logs, traces], llm: true}   # contamination / prior-guessing control
+
+  # --- (i) modality blackout ------------------------------------------------
+  - {name: no_metrics,    kind: blackout, drop: [metrics],               llm: true}
+  - {name: no_logs,       kind: blackout, drop: [logs],                  llm: true}
+  - {name: no_traces,     kind: blackout, drop: [traces],                llm: true}
+  - {name: metrics_only,  kind: blackout, drop: [logs, traces],          llm: false}
+  - {name: logs_only,     kind: blackout, drop: [metrics, traces],       llm: false}
+  - {name: traces_only,   kind: blackout, drop: [metrics, logs],         llm: false}
+
+  # --- (ii) service-level blind spots ---------------------------------------
+  # rc_policy=include blinds the true root-cause service (uses hidden labels at
+  # masking time only; the label never enters the degraded view).
+  - {name: bs_k1_rc,      kind: blind_spot, k: 1, rc_policy: include,   llm: true}
+  - {name: bs_k1_other,   kind: blind_spot, k: 1, rc_policy: exclude,   llm: true}
+  - {name: bs_k3_rc,      kind: blind_spot, k: 3, rc_policy: include,   llm: false}
+  - {name: bs_k3_other,   kind: blind_spot, k: 3, rc_policy: exclude,   llm: false}
+
+  # --- (iii) temporal gaps right after the fault ----------------------------
+  - {name: gap_60s,       kind: temporal_gap, gap_s: 60,  gap_offset_s: 0, llm: false}
+  - {name: gap_180s,      kind: temporal_gap, gap_s: 180, gap_offset_s: 0, llm: true}
+  - {name: gap_300s,      kind: temporal_gap, gap_s: 300, gap_offset_s: 0, llm: false}
+
+  # --- (iv) trace sampling ---------------------------------------------------
+  - {name: ts_50,         kind: trace_sampling, rate: 0.5,  llm: false}
+  - {name: ts_10,         kind: trace_sampling, rate: 0.1,  llm: false}
+  - {name: ts_01,         kind: trace_sampling, rate: 0.01, llm: false}

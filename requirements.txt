@@ -1,0 +1,15 @@
+# Paper 1 environment. Python 3.13 (tested). Not 3.14: scikit-network has no Windows wheel for it yet.
+# RCAEval is pinned to an exact commit (release 1.12.3, 2026-11-23) so baselines,
+# the blind-task exporter and trace-series derivation cannot drift.
+RCAEval[core] @ git+https://github.com/phamquiluan/RCAEval.git@3c3e25f3f50a511beb777117b63ead4acb8fdf5a
+pandas>=2.3
+numpy>=2.3
+scipy>=1.16
+scikit-learn>=1.7
+statsmodels>=0.14.5,<0.15
+pyyaml>=6.0
+matplotlib>=3.10
+pytest>=8.0
+mcp>=2.3            # MCP server for the Claude Code agent (src/rcaabst/agent_mcp.py)
+# Week 3+ (agent): langgraph, an LLM client and/or a local open-weight server.
+# Added only after the LLM access decision (Phase One report, Section 15, item 3).
